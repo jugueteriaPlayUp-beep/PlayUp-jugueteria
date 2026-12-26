@@ -79,7 +79,6 @@
   <div class="bg-sky-950 text-sky-100 text-xs sm:text-sm font-bold py-2 overflow-hidden relative z-30 shadow-md">
     <div class="anim-marquesina flex items-center gap-10">
       <span>🚀 <strong>¡ENVÍOS INMEDIATOS EN SANTA CRUZ Y A TODA BOLIVIA!</strong> 🚚</span>
-      <span>📦 <strong>VENTAS POR MAYOR:</strong> Regístrate o ingresa con tu correo (desde 6 juguetes) 🧸</span>
       <span>🛒 <strong>SUMATORIA AUTOMÁTICA EN VIVO:</strong> Agrega varios juguetes y envía un solo pedido 💬</span>
       <span>⭐ Puesto 244, Mercado Nuevo Los Pozos · Santa Cruz 🤖</span>
       <span>💖 ¡Calidad garantizada para consentir a los más peques! ✨</span>
@@ -126,25 +125,15 @@
           <a id="btnLinkUbicacion" href="https://goo.gl/maps/z12sFherJAvHtLz49" target="_blank" class="bg-gradient-to-r from-rose-500 to-pink-600 text-white border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow hover:scale-105 transition flex items-center gap-1.5">
             <i class="fas fa-map-marker-alt text-base"></i> Ubicación
           </a>
-          
-          <!-- BOTÓN PRECIO POR MAYOR (REGISTRO NUEVO) -->
-          <button type="button" onclick="window.abrirModalRegistroMayorista()" class="bg-gradient-to-r from-orange-500 to-amber-500 text-purple-950 border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-black shadow-lg hover:scale-105 transition flex items-center gap-1.5">
-            <i class="fas fa-boxes text-base text-purple-900"></i> Precio por Mayor 📦
-          </button>
-
-          <!-- BOTÓN COMPRADOR MAYORISTA (ACCESO CON CORREO) -->
-          <button type="button" onclick="window.abrirModalLoginMayorista()" class="bg-gradient-to-r from-amber-600 to-orange-600 text-white border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-black shadow-lg hover:scale-105 transition flex items-center gap-1.5">
-            <i class="fas fa-key text-sm text-yellow-300"></i> Comprador Mayorista 🔑
-          </button>
 
           <!-- BOTÓN MI CARRITO -->
-          <button type="button" onclick="window.abrirCarritoInteligente()" id="btnTopMiCarrito" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-black shadow hover:scale-105 transition flex items-center gap-1.5 relative">
+          <button type="button" onclick="window.abrirModalCarrito()" id="btnTopMiCarrito" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-black shadow hover:scale-105 transition flex items-center gap-1.5 relative">
             <i class="fas fa-shopping-cart text-base text-yellow-300"></i> <span id="txtTopMiCarrito">Mi Carrito</span>
             <span id="badgeCarritoTop" class="bg-yellow-400 text-purple-950 text-xs font-black px-2 py-0.5 rounded-full ml-1">0</span>
           </button>
 
           <button type="button" onclick="window.abrirModalAyuda()" class="bg-gradient-to-r from-teal-500 to-cyan-600 text-white border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow hover:scale-105 transition flex items-center gap-1.5">
-            <i class="fas fa-book-reader text-base text-yellow-300"></i> Ayuda 📘
+            <i class="fas fa-book-reader text-base text-yellow-300"></i> Guía para compras 📘
           </button>
           <button type="button" onclick="window.loginAdmin()" id="btnAdminLogin" class="bg-yellow-400 text-purple-950 border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow hover:scale-105 transition flex items-center gap-1.5">
             <i class="fas fa-magic"></i> Admin
@@ -154,21 +143,18 @@
     </div>
   </section>
 
-  <!-- PANEL ADMIN COMPLETO -->
+  <!-- PANEL ADMIN -->
   <section id="adminPanel" class="max-w-7xl mx-auto px-4 pb-4 hidden transition-all duration-300 relative z-20">
     <div class="bg-white/95 backdrop-blur-lg text-purple-900 rounded-[30px] p-5 shadow-2xl border-4 border-yellow-400 flex flex-wrap justify-between items-center gap-3">
       <div>
         <h2 class="text-2xl font-black flex items-center gap-2">
           <i class="fas fa-crown text-yellow-500"></i> Panel de Administración
         </h2>
-        <p class="text-xs sm:text-sm font-bold text-purple-700">Añade juguetes nuevos, fija precios normal y por mayor, y revisa el ranking.</p>
+        <p class="text-xs sm:text-sm font-bold text-purple-700">Añade juguetes nuevos, edita precios, cambia fotos y actualiza tus enlaces de redes sociales.</p>
       </div>
       <div class="flex gap-2 flex-wrap">
         <button type="button" onclick="window.abrirModalAdmin()" class="bg-gradient-to-r from-purple-600 to-pink-500 hover:scale-105 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow flex items-center gap-2">
           <i class="fas fa-plus-circle"></i> + Añadir Juguete
-        </button>
-        <button type="button" onclick="window.abrirModalRankingMayoristas()" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:scale-105 text-purple-950 px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow flex items-center gap-2 border border-amber-600">
-          <i class="fas fa-trophy text-purple-900"></i> 🏆 Ranking Mayoristas
         </button>
         <input type="file" id="inputPortada" class="hidden" accept="image/*" onchange="window.subirNuevaPortada(event)">
         <button type="button" onclick="document.getElementById('inputPortada').click()" id="btnPortada" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow flex items-center gap-2">
@@ -177,8 +163,8 @@
         <button type="button" onclick="window.abrirModalFotosCategorias()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow flex items-center gap-2">
           <i class="fas fa-layer-group"></i> 🖼️ Fotos Categorías
         </button>
-        <button type="button" onclick="window.abrirModalAdminRegistro()" class="bg-amber-500 hover:bg-amber-600 text-purple-950 px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow flex items-center gap-2">
-          <i class="fas fa-cog"></i> ⚙️ Configurar Formulario
+        <button type="button" onclick="window.abrirModalRedes()" class="bg-gradient-to-r from-rose-500 to-orange-500 hover:scale-105 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow flex items-center gap-2">
+          <i class="fas fa-link"></i> 🔗 Redes y Enlaces
         </button>
       </div>
     </div>
@@ -307,32 +293,7 @@
   </section>
 
   <!-- ========================================================================= -->
-  <!-- CUADRO COMPACTO INFERIOR IZQUIERDA (MAYORISTA / ADMIN - SIEMPRE VISIBLE)  -->
-  <!-- ========================================================================= -->
-  <div id="pildoraMayoristaCompacta" class="fixed bottom-5 left-4 z-40 hidden max-w-[300px] sm:max-w-xs">
-    <div class="bg-orange-600/95 backdrop-blur-lg text-white px-3.5 py-2.5 rounded-2xl shadow-2xl border-2 border-yellow-300 flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5">
-        <div class="bg-yellow-300 text-purple-950 w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm shadow shrink-0">
-          <span id="pildoraMayCant">0</span>
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <p class="text-[10px] uppercase text-yellow-200 font-black">Compra Mayorista</p>
-            <button type="button" onclick="window.salirModoMayorista()" class="text-[10px] bg-black/30 hover:bg-black/50 text-white px-1.5 py-0.2 rounded font-bold" title="Volver a compra normal">✕</button>
-          </div>
-          <p class="text-sm font-black text-white leading-tight">
-            Total: <span id="pildoraMayTotalBs" class="text-yellow-300">Bs. 0</span>
-          </p>
-        </div>
-      </div>
-      <button type="button" onclick="window.abrirCatalogoMayorista()" class="bg-gradient-to-r from-emerald-500 to-green-600 hover:scale-105 text-white px-3 py-1.5 rounded-xl text-xs font-black shadow border border-white transition shrink-0">
-        Ver 🛒
-      </button>
-    </div>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- CUADRO COMPACTO INFERIOR IZQUIERDA (COMPRA NORMAL)                        -->
+  <!-- CUADRO COMPACTO INFERIOR IZQUIERDA (SUMATORIA DEL CARRITO)                -->
   <!-- ========================================================================= -->
   <div id="barraSumatoriaNormal" class="fixed bottom-5 left-4 z-40 hidden max-w-[290px] sm:max-w-xs">
     <div class="bg-purple-950/95 backdrop-blur-lg text-white px-3.5 py-2.5 rounded-2xl shadow-2xl border-2 border-yellow-400 flex items-center justify-between gap-3">
@@ -341,7 +302,7 @@
           <span id="sumatoriaNormalCant">0</span>
         </div>
         <div>
-          <p class="text-[10px] uppercase text-sky-300 font-bold">Compra Normal</p>
+          <p class="text-[10px] uppercase text-sky-300 font-bold">Tu Carrito</p>
           <p class="text-sm font-black text-white leading-tight">
             Total: <span id="sumatoriaNormalBs" class="text-yellow-300">Bs. 0</span>
           </p>
@@ -354,18 +315,14 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- BOTONES FLOTANTES INFERIORES DERECHA (SOLAMENTE CARRITO Y WHATSAPP)       -->
+  <!-- BOTONES FLOTANTES INFERIORES DERECHA (CARRITO Y WHATSAPP)                 -->
   <!-- ========================================================================= -->
   <div class="fixed bottom-5 right-4 z-40 flex flex-col gap-2.5 items-center">
-    <button type="button" onclick="window.abrirCatalogoMayorista()" id="btnFlotanteMayorista" class="hidden bg-gradient-to-r from-orange-500 to-amber-500 text-white w-13 h-13 p-3.5 rounded-full flex items-center justify-center text-xl shadow-2xl hover:scale-110 transition border-2 border-white relative" title="Ver Pedido Mayorista">
-      <i class="fas fa-shopping-cart"></i>
-      <span id="badgeMayoristaFloat" class="absolute -top-1.5 -right-1.5 bg-yellow-300 text-purple-950 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center border border-white shadow">0</span>
-    </button>
     <button type="button" onclick="window.abrirModalCarrito()" id="btnFlotanteCarritoNormal" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white w-13 h-13 p-3.5 rounded-full flex items-center justify-center text-xl shadow-2xl hover:scale-110 transition border-2 border-white relative" title="Ver mi carrito">
       <i class="fas fa-shopping-cart"></i>
       <span id="badgeCarritoFloat" class="absolute -top-1.5 -right-1.5 bg-yellow-400 text-purple-950 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center border border-white shadow">0</span>
     </button>
-    <a href="https://wa.me/59163529287" target="_blank" class="bg-gradient-to-r from-emerald-500 to-green-600 text-white w-13 h-13 p-3.5 rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition border-2 border-white" title="WhatsApp Directo">
+    <a id="btnFlotanteWhatsapp" href="https://wa.me/59163529287" target="_blank" class="bg-gradient-to-r from-emerald-500 to-green-600 text-white w-13 h-13 p-3.5 rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition border-2 border-white" title="WhatsApp Directo">
       <i class="fab fa-whatsapp"></i>
     </a>
   </div>
@@ -377,202 +334,54 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- MODAL 1A: REGISTRO NUEVO COMPRADOR MAYORISTA (CON CORREO PARA FUTURO)     -->
+  <!-- MODAL ADMIN: EDITAR REDES SOCIALES Y ENLACES                              -->
   <!-- ========================================================================= -->
-  <div id="modalRegistroMayorista" onclick="if(event.target.id==='modalRegistroMayorista') window.cerrarModalRegistroMayorista()" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-[35px] p-6 sm:p-8 w-full max-w-lg shadow-2xl border-4 border-orange-400 relative max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-3 pb-2 border-b border-orange-100">
-        <div>
-          <span class="bg-orange-100 text-orange-800 text-xs font-black px-3 py-1 rounded-full uppercase">Registro de Mayorista</span>
-          <h3 class="text-2xl font-black text-purple-950 mt-1 flex items-center gap-2">
-            📦 Crear Cuenta Mayorista
-          </h3>
-          <p class="text-xs text-gray-600 font-semibold">
-            Guarda tus datos y tu correo electrónico. La próxima vez solo ingresa con tu correo en <strong>«Comprador Mayorista 🔑»</strong>.
-          </p>
-        </div>
-        <button type="button" onclick="window.cerrarModalRegistroMayorista()" class="text-gray-400 hover:text-red-500 text-3xl">
+  <div id="modalRedes" onclick="if(event.target.id==='modalRedes') window.cerrarModalRedes()" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-[35px] p-6 sm:p-8 w-full max-w-lg shadow-2xl border-4 border-rose-500 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-2xl font-black text-rose-900">🔗 Redes y Enlaces</h3>
+        <button type="button" onclick="window.cerrarModalRedes()" class="text-gray-400 hover:text-red-500 text-3xl">
           <i class="fas fa-times-circle"></i>
         </button>
       </div>
-
-      <form onsubmit="window.completarRegistroMayorista(event)" class="space-y-3">
+      <p class="text-xs text-gray-600 font-semibold mb-4">
+        Actualiza tus enlaces y número de WhatsApp. Los cambios se aplicarán al instante en todos los botones de la tienda.
+      </p>
+      <form onsubmit="window.guardarRedes(event)" class="space-y-3.5">
         <div>
-          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">Nombre completo del comprador *</label>
-          <input type="text" id="mayNombre" required placeholder="Ej: Juan Carlos Pérez" class="w-full bg-orange-50 border-2 border-orange-200 focus:border-orange-500 rounded-xl px-3.5 py-2 font-semibold text-sm outline-none">
+          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">
+            <i class="fab fa-whatsapp text-emerald-600"></i> Número de WhatsApp (con código de país, sin + ni espacios):
+          </label>
+          <input type="text" id="inputNumWhatsapp" required placeholder="Ej: 59163529287" class="w-full bg-emerald-50 border-2 border-emerald-200 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm font-bold outline-none">
         </div>
         <div>
-          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">Correo electrónico (será tu usuario de ingreso) *</label>
-          <input type="email" id="mayCorreo" required placeholder="ejemplo@correo.com" class="w-full bg-orange-50 border-2 border-orange-200 focus:border-orange-500 rounded-xl px-3.5 py-2 font-semibold text-sm outline-none">
+          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">
+            <i class="fab fa-whatsapp text-emerald-600"></i> Enlace del botón WhatsApp (arriba):
+          </label>
+          <input type="url" id="inputUrlWhatsapp" required placeholder="https://wa.me/..." class="w-full bg-emerald-50 border-2 border-emerald-200 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm font-semibold outline-none">
         </div>
         <div>
-          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">Número de WhatsApp / Celular *</label>
-          <input type="tel" id="mayTelefono" required placeholder="Ej: 75565671" class="w-full bg-orange-50 border-2 border-orange-200 focus:border-orange-500 rounded-xl px-3.5 py-2 font-semibold text-sm outline-none">
+          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">
+            <i class="fab fa-tiktok text-gray-900"></i> Enlace de TikTok:
+          </label>
+          <input type="url" id="inputUrlTiktok" required placeholder="https://www.tiktok.com/@..." class="w-full bg-gray-100 border-2 border-gray-300 focus:border-gray-600 rounded-xl px-3.5 py-2 text-sm font-semibold outline-none">
         </div>
         <div>
-          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">Nombre de su Tienda o Negocio *</label>
-          <input type="text" id="mayNegocio" required placeholder="Ej: Comercial Los Andes / Ventas Online" class="w-full bg-orange-50 border-2 border-orange-200 focus:border-orange-500 rounded-xl px-3.5 py-2 font-semibold text-sm outline-none">
-        </div>
-        <div>
-          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">Ciudad de destino *</label>
-          <select id="mayCiudad" required class="w-full bg-orange-50 border-2 border-orange-200 focus:border-orange-500 rounded-xl px-3.5 py-2 font-semibold text-sm outline-none">
-            <option value="">Selecciona tu ciudad...</option>
-            <option value="Santa Cruz de la Sierra">Santa Cruz de la Sierra</option>
-            <option value="La Paz">La Paz</option>
-            <option value="Cochabamba">Cochabamba</option>
-            <option value="El Alto">El Alto</option>
-            <option value="Tarija">Tarija</option>
-            <option value="Sucre">Sucre</option>
-            <option value="Oruro">Oruro</option>
-            <option value="Potosí">Potosí</option>
-            <option value="Trinidad">Trinidad</option>
-            <option value="Cobija">Cobija</option>
-            <option value="Otra">Otra</option>
-          </select>
+          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">
+            <i class="fas fa-map-marker-alt text-rose-600"></i> Enlace de Google Maps (Ubicación):
+          </label>
+          <input type="url" id="inputUrlMaps" required placeholder="https://goo.gl/maps/..." class="w-full bg-rose-50 border-2 border-rose-200 focus:border-rose-500 rounded-xl px-3.5 py-2 text-sm font-semibold outline-none">
         </div>
 
-        <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-purple-950 text-base sm:text-lg font-black py-3 rounded-2xl hover:scale-102 transition shadow-lg mt-2 border-2 border-white">
-          Guardar Datos y Activar Modo Mayorista ➡️
+        <button type="submit" class="w-full bg-gradient-to-r from-rose-500 to-orange-500 hover:scale-102 text-white text-base font-black py-3 rounded-2xl shadow-lg border-2 border-white transition">
+          Guardar Enlaces 💾
         </button>
-
-        <p class="text-center text-xs text-gray-600 pt-1">
-          ¿Ya te registraste antes? <button type="button" onclick="window.cerrarModalRegistroMayorista(); window.abrirModalLoginMayorista();" class="text-orange-600 font-black underline">Ingresa con tu correo aquí</button>
-        </p>
       </form>
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- MODAL 1B: ACCESO COMPRADOR MAYORISTA (SOLO INGRESA SU CORREO)             -->
-  <!-- ========================================================================= -->
-  <div id="modalLoginMayorista" onclick="if(event.target.id==='modalLoginMayorista') window.cerrarModalLoginMayorista()" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-[35px] p-6 sm:p-8 w-full max-w-md shadow-2xl border-4 border-amber-500 relative">
-      <div class="flex justify-between items-center mb-3 pb-2 border-b border-amber-100">
-        <div>
-          <span class="bg-amber-100 text-amber-800 text-xs font-black px-3 py-1 rounded-full uppercase">Cliente Frecuente</span>
-          <h3 class="text-2xl font-black text-purple-950 mt-1 flex items-center gap-2">
-            🔑 Comprador Mayorista
-          </h3>
-          <p class="text-xs text-gray-600 font-semibold">
-            Ingresa el correo electrónico con el que te registraste para abrir tu sesión mayorista.
-          </p>
-        </div>
-        <button type="button" onclick="window.cerrarModalLoginMayorista()" class="text-gray-400 hover:text-red-500 text-3xl">
-          <i class="fas fa-times-circle"></i>
-        </button>
-      </div>
-
-      <form onsubmit="window.iniciarSesionMayoristaPorCorreo(event)" class="space-y-4">
-        <div>
-          <label class="block text-gray-700 font-bold mb-1 text-xs sm:text-sm">Tu correo electrónico registrado *</label>
-          <input type="email" id="loginMayCorreo" required placeholder="tu_correo@ejemplo.com" class="w-full bg-amber-50 border-2 border-amber-300 focus:border-orange-500 rounded-xl px-4 py-2.5 font-bold text-sm outline-none">
-        </div>
-
-        <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 text-white text-base font-black py-3 rounded-2xl hover:scale-102 transition shadow-lg border-2 border-white">
-          Ingresar a Comprar por Mayor 🚀
-        </button>
-
-        <p class="text-center text-xs text-gray-600">
-          ¿Aún no tienes cuenta mayorista? <button type="button" onclick="window.cerrarModalLoginMayorista(); window.abrirModalRegistroMayorista();" class="text-orange-600 font-black underline">Regístrate aquí</button>
-        </p>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- MODAL 2: CARRITO MAYORISTA (MUESTRA TODOS LOS SELECCIONADOS Y SU SUMA)   -->
-  <!-- ========================================================================= -->
-  <div id="modalMayorista" onclick="if(event.target.id==='modalMayorista') window.cerrarModalMayorista()" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-[35px] p-6 sm:p-8 w-full max-w-2xl shadow-2xl border-4 border-orange-500 relative max-h-[88vh] flex flex-col">
-      <div class="flex justify-between items-center mb-3 pb-2 border-b border-orange-100">
-        <div>
-          <h3 class="text-2xl sm:text-3xl font-black text-purple-950 flex items-center gap-2">
-            📦 Tu Carrito Mayorista
-          </h3>
-          <p class="text-xs sm:text-sm font-semibold text-gray-600">
-            Cliente: <b id="badgeUsuarioMayorista" class="text-orange-700">-</b> · <button type="button" onclick="window.cerrarModalMayorista(); window.abrirModalLoginMayorista();" class="underline text-sky-700 font-bold">Cambiar cuenta</button>
-          </p>
-        </div>
-        <button type="button" onclick="window.cerrarModalMayorista()" class="text-gray-400 hover:text-red-500 text-3xl">
-          <i class="fas fa-times-circle"></i>
-        </button>
-      </div>
-
-      <div id="reglaCantidadTotalMay" class="bg-amber-50 border border-amber-300 rounded-2xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-bold text-red-600 flex items-center gap-2">
-        <i class="fas fa-info-circle"></i>
-        <span>Requisito mayorista: mínimo 6 juguetes en total (llevas <b id="contUnidadesMayBadge">0</b>/6).</span>
-      </div>
-
-      <div id="gridProductosMayorista" class="overflow-y-auto flex-grow space-y-3 pr-1">
-        <!-- Se llena dinámicamente con los seleccionados -->
-      </div>
-
-      <div class="border-t-2 border-orange-100 pt-4 mt-4 space-y-3">
-        <div class="flex justify-between items-center text-lg sm:text-2xl font-black text-purple-950 bg-orange-50 px-4 py-3 rounded-2xl border border-orange-200">
-          <div>
-            <span class="block text-xs font-bold text-gray-500">Cantidad: <b id="totalUnidadesMay">0</b> juguetes</span>
-            <span>Total Mayorista:</span>
-          </div>
-          <span id="totalPrecioMay" class="text-orange-600 text-2xl sm:text-3xl">Bs. 0</span>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <button type="button" onclick="window.vaciarMayorista()" class="px-4 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold rounded-2xl text-sm transition flex items-center justify-center gap-1.5">
-            <i class="fas fa-trash-alt"></i> Vaciar
-          </button>
-          <button type="button" id="btnEnviarPedidoMayorista" onclick="window.enviarPedidoMayoristaWhatsApp()" disabled class="flex-1 bg-gray-300 text-gray-500 cursor-not-allowed py-3.5 px-6 rounded-2xl text-base sm:text-lg font-black shadow-lg flex items-center justify-center gap-2 border-2 border-white transition">
-            <i class="fas fa-lock"></i> Faltan juguetes (mín. 6 u.)
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- MODAL 3: RANKING DE MAYORISTAS PARA ADMINISTRADOR                         -->
-  <!-- ========================================================================= -->
-  <div id="modalRankingMayoristas" onclick="if(event.target.id==='modalRankingMayoristas') window.cerrarModalRankingMayoristas()" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-[35px] p-6 sm:p-8 w-full max-w-3xl shadow-2xl border-4 border-amber-400 flex flex-col max-h-[88vh]">
-      <div class="flex justify-between items-center mb-4 pb-2 border-b border-amber-100">
-        <div>
-          <h3 class="text-2xl font-black text-purple-950 flex items-center gap-2">
-            🏆 Ranking de Compras por Mayor (Admin)
-          </h3>
-          <p class="text-xs sm:text-sm text-gray-600 font-semibold">
-            Ordenado de mayor a menor cantidad de juguetes comprados, con correo y fecha exacta.
-          </p>
-        </div>
-        <button type="button" onclick="window.cerrarModalRankingMayoristas()" class="text-gray-400 hover:text-red-500 text-3xl">
-          <i class="fas fa-times-circle"></i>
-        </button>
-      </div>
-
-      <div class="overflow-y-auto flex-grow rounded-2xl border border-amber-200">
-        <table class="w-full text-left text-xs sm:text-sm text-gray-700">
-          <thead class="bg-amber-500 text-purple-950 font-black sticky top-0 text-xs uppercase">
-            <tr>
-              <th class="p-3">Puesto</th>
-              <th class="p-3">Cliente / Correo / Tienda</th>
-              <th class="p-3 text-center">Juguetes Comprados</th>
-              <th class="p-3 text-right">Total Bs.</th>
-              <th class="p-3">Fecha y Hora</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyRankingMayoristas" class="divide-y divide-amber-100 font-semibold bg-white">
-            <!-- Dinámico -->
-          </tbody>
-        </table>
-      </div>
-
-      <div class="pt-4 flex justify-between items-center text-xs font-bold text-gray-500">
-        <span id="txtResumenMayoristas">Total pedidos mayoristas: 0</span>
-        <button type="button" onclick="window.cerrarModalRankingMayoristas()" class="px-5 py-2 bg-gray-200 hover:bg-gray-300 rounded-xl text-gray-800 font-bold">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- MODAL ADMIN: AÑADIR / EDITAR JUGUETE (CON EDAD, PRECIO NORMAL Y MAYOR)    -->
+  <!-- MODAL ADMIN: AÑADIR / EDITAR JUGUETE                                      -->
   <!-- ========================================================================= -->
   <div id="modalAdminForm" onclick="if(event.target.id==='modalAdminForm') window.cerrarModalAdmin()" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-[35px] p-6 sm:p-8 w-full max-w-lg shadow-2xl border-4 border-purple-500 relative max-h-[90vh] overflow-y-auto">
@@ -619,15 +428,9 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 bg-amber-50/70 p-3 rounded-2xl border-2 border-amber-200">
-          <div>
-            <label class="block text-gray-800 font-bold mb-1 text-xs">Precio Normal (Bs.) *</label>
-            <input type="number" id="productoPrecio" required min="1" step="any" placeholder="Ej: 150" class="w-full bg-white border-2 border-purple-200 rounded-xl px-3 py-2 font-black text-base outline-none text-pink-600">
-          </div>
-          <div>
-            <label class="block text-orange-800 font-black mb-1 text-xs">Precio por Mayor (Bs.) *</label>
-            <input type="number" id="productoPrecioMayor" required min="1" step="any" placeholder="Ej: 120" class="w-full bg-white border-2 border-orange-300 rounded-xl px-3 py-2 font-black text-base outline-none text-orange-600">
-          </div>
+        <div class="bg-pink-50/70 p-3 rounded-2xl border-2 border-pink-200">
+          <label class="block text-gray-800 font-bold mb-1 text-xs">Precio (Bs.) *</label>
+          <input type="number" id="productoPrecio" required min="1" step="any" placeholder="Ej: 150" class="w-full bg-white border-2 border-purple-200 rounded-xl px-3 py-2 font-black text-base outline-none text-pink-600">
         </div>
 
         <div>
@@ -687,7 +490,7 @@
     </div>
   </div>
 
-  <!-- MODAL CARRITO DE COMPRAS NORMAL -->
+  <!-- MODAL CARRITO DE COMPRAS -->
   <div id="modalCarrito" onclick="window.cerrarModalCarritoExterno(event)" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-[35px] p-6 sm:p-8 w-full max-w-2xl shadow-2xl border-4 border-purple-500 relative max-h-[88vh] flex flex-col">
       <div class="flex justify-between items-center mb-4 pb-2 border-b border-purple-100">
@@ -696,7 +499,7 @@
             🛒 Tu Carrito de Juguetes
           </h3>
           <p class="text-xs sm:text-sm font-semibold text-gray-600">
-            Sumatoria automática de tu compra normal. Envía todo junto a nuestro WhatsApp.
+            Sumatoria automática de tu compra. Envía todo junto a nuestro WhatsApp.
           </p>
         </div>
         <button type="button" onclick="window.cerrarModalCarrito()" class="text-gray-400 hover:text-red-500 text-3xl">
@@ -729,16 +532,16 @@
     </div>
   </div>
 
-  <!-- MODAL: AYUDA / MANUAL DE USO -->
+  <!-- MODAL: GUÍA PARA COMPRAS -->
   <div id="modalAyuda" onclick="window.cerrarModalAyudaExterno(event)" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-[35px] p-6 sm:p-8 w-full max-w-2xl shadow-2xl border-4 border-teal-400 relative max-h-[88vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-4 sticky top-0 bg-white pb-2 z-10 border-b border-teal-100">
         <div>
           <h3 class="text-2xl font-black text-teal-950 flex items-center gap-2">
-            📘 Centro de Ayuda y Guía de Uso
+            📘 Guía para Compras
           </h3>
           <p class="text-xs sm:text-sm font-semibold text-gray-600">
-            PlayUp Store · Proyecto Académico ECO 480 (UAGRM)
+            PlayUp Store · Todo lo que necesitas saber para pedir tus juguetes
           </p>
         </div>
         <button type="button" onclick="window.cerrarModalAyuda()" class="text-gray-400 hover:text-red-500 text-3xl">
@@ -747,15 +550,9 @@
       </div>
 
       <div class="space-y-3 text-gray-700 text-xs sm:text-sm leading-relaxed">
-        <div class="bg-orange-50 p-3.5 rounded-2xl border border-orange-200">
-          <h4 class="font-black text-orange-950 text-sm sm:text-base mb-1">📦 ¿Cómo comprar a Precio por Mayor?</h4>
-          <p>1. Si es tu primera vez, pulsa <strong>"Precio por Mayor 📦"</strong> y guarda tus datos con tu correo electrónico.<br>
-          2. En tus futuras compras, pulsa <strong>"Comprador Mayorista 🔑"</strong> e ingresa directamente con tu correo.<br>
-          3. Agrega los juguetes desde el catálogo. En la esquina inferior izquierda verás la sumatoria en tiempo real y el botón <strong>"Ver 🛒"</strong> para revisar tu lista y enviarla a WhatsApp al llegar a <strong>6 juguetes o más</strong>.</p>
-        </div>
         <div class="bg-teal-50 p-3.5 rounded-2xl border border-teal-200">
-          <h4 class="font-black text-teal-950 text-sm sm:text-base mb-1">🛒 ¿Cómo usar el carrito normal?</h4>
-          <p>Pulsa <strong>"+ Agregar"</strong> en los juguetes que quieras llevar al detalle. Verás la sumatoria automática en la esquina inferior y podrás enviar todos los productos juntos por WhatsApp.</p>
+          <h4 class="font-black text-teal-950 text-sm sm:text-base mb-1">🛒 ¿Cómo usar el carrito de compras?</h4>
+          <p>Pulsa <strong>"+ Agregar"</strong> en los juguetes que quieras llevar. Verás la sumatoria automática en la esquina inferior izquierda y podrás enviar todos los productos juntos por WhatsApp.</p>
         </div>
         <div class="bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
           <h4 class="font-black text-sky-950 text-sm sm:text-base mb-1">📍 Ubicación y Atención</h4>
@@ -768,25 +565,6 @@
           ¡Entendido!
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL ADMIN: CONFIGURACIÓN FORMULARIO -->
-  <div id="modalAdminRegistro" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-[30px] p-6 w-full max-w-md shadow-2xl border-4 border-amber-400">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="text-xl font-black text-purple-900">⚙️ Configurar Formulario</h3>
-        <button type="button" onclick="window.cerrarModalAdminRegistro()" class="text-gray-400 hover:text-red-500 text-2xl">
-          <i class="fas fa-times-circle"></i>
-        </button>
-      </div>
-      <form onsubmit="window.guardarConfigFormulario(event)" class="space-y-3">
-        <div>
-          <label class="block text-gray-700 font-bold mb-1 text-xs">URL Web App Google Apps Script (/exec):</label>
-          <input type="url" id="adminUrlScript" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-amber-50 border-2 border-amber-200 rounded-xl px-3 py-2 text-xs font-semibold outline-none">
-        </div>
-        <button type="submit" class="w-full bg-amber-500 text-purple-950 font-black py-2.5 rounded-xl shadow text-sm">Guardar Cambios</button>
-      </form>
     </div>
   </div>
 
@@ -815,7 +593,6 @@
       <div class="flex flex-col sm:flex-row justify-between items-center gap-3 border-t-2 border-white/80 pt-4">
         <div>
           <div id="detallePrecio" class="text-3xl font-black text-pink-600"></div>
-          <div id="detallePrecioMayorTag" class="text-xs font-black text-orange-700 bg-orange-100 px-2.5 py-0.5 rounded-lg inline-block mt-0.5"></div>
         </div>
         <div class="flex flex-wrap gap-2 w-full sm:w-auto justify-end">
           <button type="button" onclick="window.cerrarModalVista()" class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold rounded-2xl text-xs sm:text-sm transition">
@@ -832,11 +609,11 @@
     </div>
   </div>
 
-  <!-- SCRIPT COMPLETO CON TODAS LAS FUNCIONES EN WINDOW -->
+  <!-- SCRIPT -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, deleteDoc, onSnapshot, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, deleteDoc, onSnapshot, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAcNULVUiPKmTtWulmqrQjzYEKyaS-s5iY",
@@ -854,15 +631,66 @@
       db = getFirestore(app);
     } catch(e) {}
 
-    const MI_TELEFONO_WHATSAPP = "59163529287";
+    // CONFIGURACIÓN EDITABLE DE REDES SOCIALES Y ENLACES
+    let configRedes = JSON.parse(localStorage.getItem('playup_redes_config') || 'null') || {
+      numWhatsapp: "59163529287",
+      urlWhatsapp: "https://wa.me/qr/RQIEHSOPT7CCD1",
+      urlTiktok: "https://www.tiktok.com/@playupjuguetera",
+      urlMaps: "https://goo.gl/maps/z12sFherJAvHtLz49"
+    };
+
+    function aplicarRedes() {
+      const btnWa = document.getElementById('btnLinkWhatsapp');
+      const btnTk = document.getElementById('btnLinkTiktok');
+      const btnMp = document.getElementById('btnLinkUbicacion');
+      const btnFloatWa = document.getElementById('btnFlotanteWhatsapp');
+
+      if (btnWa) btnWa.href = configRedes.urlWhatsapp;
+      if (btnTk) btnTk.href = configRedes.urlTiktok;
+      if (btnMp) btnMp.href = configRedes.urlMaps;
+      if (btnFloatWa) btnFloatWa.href = `https://wa.me/${configRedes.numWhatsapp}`;
+    }
+
+    window.abrirModalRedes = function() {
+      document.getElementById('inputNumWhatsapp').value = configRedes.numWhatsapp;
+      document.getElementById('inputUrlWhatsapp').value = configRedes.urlWhatsapp;
+      document.getElementById('inputUrlTiktok').value = configRedes.urlTiktok;
+      document.getElementById('inputUrlMaps').value = configRedes.urlMaps;
+      document.getElementById('modalRedes').classList.remove('hidden');
+      document.getElementById('modalRedes').classList.add('flex');
+    };
+
+    window.cerrarModalRedes = function() {
+      document.getElementById('modalRedes').classList.add('hidden');
+      document.getElementById('modalRedes').classList.remove('flex');
+    };
+
+    window.guardarRedes = async function(e) {
+      e.preventDefault();
+      configRedes = {
+        numWhatsapp: document.getElementById('inputNumWhatsapp').value.replace(/[^\d]/g, ''),
+        urlWhatsapp: document.getElementById('inputUrlWhatsapp').value.trim(),
+        urlTiktok: document.getElementById('inputUrlTiktok').value.trim(),
+        urlMaps: document.getElementById('inputUrlMaps').value.trim()
+      };
+      localStorage.setItem('playup_redes_config', JSON.stringify(configRedes));
+      aplicarRedes();
+      window.renderProductos();
+
+      if (db) {
+        try {
+          await setDoc(doc(db, 'configuracion_redes_playup', 'principal'), configRedes);
+        } catch (err) {}
+      }
+
+      window.cerrarModalRedes();
+      alert("¡Enlaces y redes sociales actualizados con éxito! 🎉");
+    };
+
     let isAdmin = false;
     let categoriaActual = 'todos';
     let edadActual = 'todos';
     let presupuestoActual = 'todos';
-
-    let configRegistro = {
-      scriptUrl: ""
-    };
 
     const etiquetasEdad = {
       '0-2': '0 a 2 años',
@@ -872,477 +700,31 @@
     };
 
     const catalogoDefecto = [
-      { id: '1', codigo: 'PLU-001', nombre: 'Auto Deportivo RC Recargable', categoria: 'ninos', edad: '6-8', precio: '145', precioMayor: '120', descripcion: 'Auto a control remoto de alta velocidad con batería recargable USB y faros LED.', foto: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=600&auto=format&fit=crop&q=80' },
-      { id: '2', codigo: 'PLU-002', nombre: 'Set Bloques Castillo Rosa Mágico', categoria: 'ninas', edad: '6-8', precio: '180', precioMayor: '150', descripcion: 'Hermoso castillo armable con torres de ensueño, carruaje y figuritas de princesas.', foto: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&auto=format&fit=crop&q=80' },
-      { id: '3', codigo: 'PLU-003', nombre: 'Oso Gigante Teddy Ultra Suave', categoria: 'peluches', edad: '3-5', precio: '130', precioMayor: '105', descripcion: 'Peluche gigante de felpa hipoalergénica con lazo satinado, ultra esponjoso.', foto: 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format&fit=crop&q=80' },
-      { id: '4', codigo: 'PLU-004', nombre: 'Sonajero Sensorial Silicona Libre BPA', categoria: 'bebes', edad: '0-2', precio: '45', precioMayor: '35', descripcion: 'Fácil agarre para manitas pequeñas con texturas que alivian el brote de dientes.', foto: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' },
-      { id: '5', codigo: 'PLU-005', nombre: 'Torre Didáctica Arcoíris Montessori', categoria: 'didacticos', edad: '0-2', precio: '75', precioMayor: '60', descripcion: 'Juguete de encaje en madera natural y pinturas no tóxicas para motricidad fina.', foto: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=600&auto=format&fit=crop&q=80' },
-      { id: '6', codigo: 'PLU-006', nombre: 'Robot Mecha Articulado con Luces', categoria: 'ninos', edad: '6-8', precio: '95', precioMayor: '78', descripcion: 'Robot caminante interactivo con sonidos de combate y giro de 360 grados.', foto: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=600&auto=format&fit=crop&q=80' },
-      { id: '7', codigo: 'PLU-007', nombre: 'Muñeca Princesa Bailarina Brillante', categoria: 'ninas', edad: '3-5', precio: '120', precioMayor: '98', descripcion: 'Muñeca con vestido tutú de purpurina, tiara luminosa y canciones de cuento.', foto: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80' },
-      { id: '8', codigo: 'PLU-008', nombre: 'Gatito de Peluche Cariñoso', categoria: 'peluches', edad: '3-5', precio: '65', precioMayor: '52', descripcion: 'Peluche de textura aterciopelada y ojos bordados muy seguro para abrazar.', foto: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&auto=format&fit=crop&q=80' },
-      { id: '9', codigo: 'PLU-009', nombre: 'Gimnasio Alfombra Sensorial con Piano', categoria: 'bebes', edad: '0-2', precio: '190', precioMayor: '160', descripcion: 'Alfombra acolchada con pianito musical para pataditas y colgantes divertidos.', foto: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&auto=format&fit=crop&q=80' },
-      { id: '10', codigo: 'PLU-010', nombre: 'Cubo de Madera 5 en 1 Multiactividad', categoria: 'didacticos', edad: '3-5', precio: '150', precioMayor: '125', descripcion: 'Laberinto de cuentas, ábaco, reloj y figuras de encaje en madera sólida.', foto: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&auto=format&fit=crop&q=80' },
-      { id: '11', codigo: 'PLU-011', nombre: 'Pista de Autos Doble Loop Extremo', categoria: 'ninos', edad: '9+', precio: '165', precioMayor: '138', descripcion: 'Lanzador rápido con 2 vueltas completas y 2 vehículos de metal incluidos.', foto: 'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?w=600&auto=format&fit=crop&q=80' },
-      { id: '12', codigo: 'PLU-012', nombre: 'Set de Té y Pastelería Dulce', categoria: 'ninas', edad: '3-5', precio: '85', precioMayor: '68', descripcion: 'Juego de té en tonos pastel con tetera, tacitas y pastelitos decorativos.', foto: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80' },
-      { id: '13', codigo: 'PLU-013', nombre: 'Unicornio Arcoíris 40cm', categoria: 'peluches', edad: '3-5', precio: '90', precioMayor: '72', descripcion: 'Lindo unicornio con cuerno dorado y crin multicolor en felpa premium.', foto: 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format&fit=crop&q=80' },
-      { id: '14', codigo: 'PLU-014', nombre: 'Móvil Musical Giratorio de Cuna', categoria: 'bebes', edad: '0-2', precio: '175', precioMayor: '145', descripcion: 'Proyector con estrellitas en el techo y melodías suaves para calmar el sueño.', foto: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' },
-      { id: '15', codigo: 'PLU-015', nombre: 'Rompecabezas de Animalitos en Madera', categoria: 'didacticos', edad: '3-5', precio: '40', precioMayor: '32', descripcion: 'Piezas grandes y seguras para reconocer animales, números y colores.', foto: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&auto=format&fit=crop&q=80' },
-      { id: '16', codigo: 'PLU-016', nombre: 'Dinosaurio T-Rex Sonidos y Movimiento', categoria: 'ninos', edad: '6-8', precio: '110', precioMayor: '90', descripcion: 'Dinosaurio caminante a batería con rugidos y luces en ojos y fauces.', foto: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop&q=80' },
-      { id: '17', codigo: 'PLU-017', nombre: 'Tocador Mágico Infantil con Accesorios', categoria: 'ninas', edad: '6-8', precio: '210', precioMayor: '175', descripcion: 'Espejo con luces, secadora de juguete y accesorios para jugar a peinarse.', foto: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80' },
-      { id: '18', codigo: 'PLU-018', nombre: 'Conejita de Felpa Vestido Bordado', categoria: 'peluches', edad: '0-2', precio: '55', precioMayor: '44', descripcion: 'Peluche con vestido primaveral de algodón, suave e ideal para abrazar.', foto: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&auto=format&fit=crop&q=80' }
+      { id: '1', codigo: 'PLU-001', nombre: 'Auto Deportivo RC Recargable', categoria: 'ninos', edad: '6-8', precio: '145', descripcion: 'Auto a control remoto de alta velocidad con batería recargable USB y faros LED.', foto: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=600&auto=format&fit=crop&q=80' },
+      { id: '2', codigo: 'PLU-002', nombre: 'Set Bloques Castillo Rosa Mágico', categoria: 'ninas', edad: '6-8', precio: '180', descripcion: 'Hermoso castillo armable con torres de ensueño, carruaje y figuritas de princesas.', foto: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&auto=format&fit=crop&q=80' },
+      { id: '3', codigo: 'PLU-003', nombre: 'Oso Gigante Teddy Ultra Suave', categoria: 'peluches', edad: '3-5', precio: '130', descripcion: 'Peluche gigante de felpa hipoalergénica con lazo satinado, ultra esponjoso.', foto: 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format&fit=crop&q=80' },
+      { id: '4', codigo: 'PLU-004', nombre: 'Sonajero Sensorial Silicona Libre BPA', categoria: 'bebes', edad: '0-2', precio: '45', descripcion: 'Fácil agarre para manitas pequeñas con texturas que alivian el brote de dientes.', foto: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' },
+      { id: '5', codigo: 'PLU-005', nombre: 'Torre Didáctica Arcoíris Montessori', categoria: 'didacticos', edad: '0-2', precio: '75', descripcion: 'Juguete de encaje en madera natural y pinturas no tóxicas para motricidad fina.', foto: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=600&auto=format&fit=crop&q=80' },
+      { id: '6', codigo: 'PLU-006', nombre: 'Robot Mecha Articulado con Luces', categoria: 'ninos', edad: '6-8', precio: '95', descripcion: 'Robot caminante interactivo con sonidos de combate y giro de 360 grados.', foto: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=600&auto=format&fit=crop&q=80' },
+      { id: '7', codigo: 'PLU-007', nombre: 'Muñeca Princesa Bailarina Brillante', categoria: 'ninas', edad: '3-5', precio: '120', descripcion: 'Muñeca con vestido tutú de purpurina, tiara luminosa y canciones de cuento.', foto: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80' },
+      { id: '8', codigo: 'PLU-008', nombre: 'Gatito de Peluche Cariñoso', categoria: 'peluches', edad: '3-5', precio: '65', descripcion: 'Peluche de textura aterciopelada y ojos bordados muy seguro para abrazar.', foto: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&auto=format&fit=crop&q=80' },
+      { id: '9', codigo: 'PLU-009', nombre: 'Gimnasio Alfombra Sensorial con Piano', categoria: 'bebes', edad: '0-2', precio: '190', descripcion: 'Alfombra acolchada con pianito musical para pataditas y colgantes divertidos.', foto: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&auto=format&fit=crop&q=80' },
+      { id: '10', codigo: 'PLU-010', nombre: 'Cubo de Madera 5 en 1 Multiactividad', categoria: 'didacticos', edad: '3-5', precio: '150', descripcion: 'Laberinto de cuentas, ábaco, reloj y figuras de encaje en madera sólida.', foto: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&auto=format&fit=crop&q=80' },
+      { id: '11', codigo: 'PLU-011', nombre: 'Pista de Autos Doble Loop Extremo', categoria: 'ninos', edad: '9+', precio: '165', descripcion: 'Lanzador rápido con 2 vueltas completas y 2 vehículos de metal incluidos.', foto: 'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?w=600&auto=format&fit=crop&q=80' },
+      { id: '12', codigo: 'PLU-012', nombre: 'Set de Té y Pastelería Dulce', categoria: 'ninas', edad: '3-5', precio: '85', descripcion: 'Juego de té en tonos pastel con tetera, tacitas y pastelitos decorativos.', foto: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80' },
+      { id: '13', codigo: 'PLU-013', nombre: 'Unicornio Arcoíris 40cm', categoria: 'peluches', edad: '3-5', precio: '90', descripcion: 'Lindo unicornio con cuerno dorado y crin multicolor en felpa premium.', foto: 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format&fit=crop&q=80' },
+      { id: '14', codigo: 'PLU-014', nombre: 'Móvil Musical Giratorio de Cuna', categoria: 'bebes', edad: '0-2', precio: '175', descripcion: 'Proyector con estrellitas en el techo y melodías suaves para calmar el sueño.', foto: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' },
+      { id: '15', codigo: 'PLU-015', nombre: 'Rompecabezas de Animalitos en Madera', categoria: 'didacticos', edad: '3-5', precio: '40', descripcion: 'Piezas grandes y seguras para reconocer animales, números y colores.', foto: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&auto=format&fit=crop&q=80' },
+      { id: '16', codigo: 'PLU-016', nombre: 'Dinosaurio T-Rex Sonidos y Movimiento', categoria: 'ninos', edad: '6-8', precio: '110', descripcion: 'Dinosaurio caminante a batería con rugidos y luces en ojos y fauces.', foto: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop&q=80' },
+      { id: '17', codigo: 'PLU-017', nombre: 'Tocador Mágico Infantil con Accesorios', categoria: 'ninas', edad: '6-8', precio: '210', descripcion: 'Espejo con luces, secadora de juguete y accesorios para jugar a peinarse.', foto: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80' },
+      { id: '18', codigo: 'PLU-018', nombre: 'Conejita de Felpa Vestido Bordado', categoria: 'peluches', edad: '0-2', precio: '55', descripcion: 'Peluche con vestido primaveral de algodón, suave e ideal para abrazar.', foto: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&auto=format&fit=crop&q=80' }
     ];
 
     let productos = JSON.parse(localStorage.getItem('playup_productos_v2') || 'null') || [...catalogoDefecto];
     let carrito = JSON.parse(localStorage.getItem('playup_carrito') || '[]');
 
-    function obtenerPrecioMayoristaProducto(p) {
-      if (p && p.precioMayor !== undefined && p.precioMayor !== null && !isNaN(parseFloat(p.precioMayor))) {
-        return parseFloat(p.precioMayor);
-      }
-      return p ? (parseFloat(p.precio) || 0) : 0;
-    }
-
     /* ========================================================================= */
-    /* SISTEMA MAYORISTA: REGISTRO, LOGIN POR CORREO Y CARRITO MAYORISTA         */
-    /* ========================================================================= */
-    let baseCuentasMayoristas = JSON.parse(localStorage.getItem('playup_cuentas_mayoristas') || '[]');
-    let usuarioMayoristaActual = JSON.parse(localStorage.getItem('playup_mayorista_actual') || 'null');
-    let carritoMayorista = JSON.parse(localStorage.getItem('playup_carrito_mayorista') || '{}');
-    let historialPedidosMayoristas = JSON.parse(localStorage.getItem('playup_historial_mayoristas') || '[]');
-
-    window.abrirCarritoInteligente = function() {
-      if (usuarioMayoristaActual || isAdmin) {
-        window.abrirCatalogoMayorista();
-      } else {
-        window.abrirModalCarrito();
-      }
-    };
-
-    window.abrirModalRegistroMayorista = function() {
-      document.getElementById('modalRegistroMayorista').classList.remove('hidden');
-      document.getElementById('modalRegistroMayorista').classList.add('flex');
-    };
-
-    window.cerrarModalRegistroMayorista = function() {
-      document.getElementById('modalRegistroMayorista').classList.add('hidden');
-      document.getElementById('modalRegistroMayorista').classList.remove('flex');
-    };
-
-    window.abrirModalLoginMayorista = function() {
-      document.getElementById('modalLoginMayorista').classList.remove('hidden');
-      document.getElementById('modalLoginMayorista').classList.add('flex');
-    };
-
-    window.cerrarModalLoginMayorista = function() {
-      document.getElementById('modalLoginMayorista').classList.add('hidden');
-      document.getElementById('modalLoginMayorista').classList.remove('flex');
-    };
-
-    window.completarRegistroMayorista = async function(e) {
-      e.preventDefault();
-      const nombre = document.getElementById('mayNombre').value.trim();
-      const correo = document.getElementById('mayCorreo').value.trim().toLowerCase();
-      const telefono = document.getElementById('mayTelefono').value.replace(/[^\d]/g, '');
-      const negocio = document.getElementById('mayNegocio').value.trim();
-      const ciudad = document.getElementById('mayCiudad').value;
-
-      const nuevaCuenta = {
-        nombre,
-        correo,
-        telefono,
-        negocio,
-        ciudad,
-        fechaRegistro: new Date().toLocaleString('es-BO')
-      };
-
-      const idxExistente = baseCuentasMayoristas.findIndex(c => c.correo === correo);
-      if (idxExistente !== -1) {
-        baseCuentasMayoristas[idxExistente] = nuevaCuenta;
-      } else {
-        baseCuentasMayoristas.push(nuevaCuenta);
-      }
-      localStorage.setItem('playup_cuentas_mayoristas', JSON.stringify(baseCuentasMayoristas));
-
-      usuarioMayoristaActual = nuevaCuenta;
-      localStorage.setItem('playup_mayorista_actual', JSON.stringify(usuarioMayoristaActual));
-
-      if (db) {
-        try {
-          await addDoc(collection(db, 'cuentas_mayoristas_playup'), nuevaCuenta);
-        } catch (err) {}
-      }
-
-      if (configRegistro.scriptUrl && configRegistro.scriptUrl.startsWith('http')) {
-        fetch(configRegistro.scriptUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            Nombre: `${nombre} [MAYORISTA: ${negocio}]`,
-            Correo: correo,
-            Telefono: "'" + telefono,
-            Ciudad: ciudad,
-            Interes: 'Cuenta Mayorista'
-          })
-        }).catch(() => {});
-      }
-
-      window.cerrarModalRegistroMayorista();
-      window.actualizarInterfacesModo();
-      window.renderProductos();
-      mostrarToast(`📦 ¡Modo Mayorista activado para ${nombre}! Agrega juguetes al pedido.`);
-    };
-
-    window.iniciarSesionMayoristaPorCorreo = function(e) {
-      e.preventDefault();
-      const correoBuscado = document.getElementById('loginMayCorreo').value.trim().toLowerCase();
-      const cuentaEncontrada = baseCuentasMayoristas.find(c => c.correo === correoBuscado);
-
-      if (!cuentaEncontrada) {
-        alert("No encontramos ese correo registrado como mayorista. Por favor regístrate primero en 'Precio por Mayor 📦'.");
-        window.cerrarModalLoginMayorista();
-        window.abrirModalRegistroMayorista();
-        document.getElementById('mayCorreo').value = correoBuscado;
-        return;
-      }
-
-      usuarioMayoristaActual = cuentaEncontrada;
-      localStorage.setItem('playup_mayorista_actual', JSON.stringify(usuarioMayoristaActual));
-      window.cerrarModalLoginMayorista();
-      mostrarToast(`¡Bienvenido de nuevo, ${cuentaEncontrada.nombre}! 📦`);
-      window.actualizarInterfacesModo();
-      window.renderProductos();
-    };
-
-    window.salirModoMayorista = function() {
-      usuarioMayoristaActual = null;
-      localStorage.removeItem('playup_mayorista_actual');
-      window.actualizarInterfacesModo();
-      window.renderProductos();
-      mostrarToast("Volviste al modo de compra normal 🛒");
-    };
-
-    window.vaciarMayorista = function() {
-      carritoMayorista = {};
-      localStorage.setItem('playup_carrito_mayorista', JSON.stringify(carritoMayorista));
-      window.renderizarProductosMayorista();
-      window.validarReglasMayorista();
-    };
-
-    window.abrirCatalogoMayorista = function() {
-      if (!usuarioMayoristaActual && !isAdmin) {
-        window.abrirModalRegistroMayorista();
-        return;
-      }
-      const nombreMostrar = usuarioMayoristaActual ? `${usuarioMayoristaActual.nombre} (${usuarioMayoristaActual.correo})` : 'Administrador (Modo Mayorista)';
-      const badgeEl = document.getElementById('badgeUsuarioMayorista');
-      if (badgeEl) badgeEl.innerText = nombreMostrar;
-
-      window.renderizarProductosMayorista();
-      window.validarReglasMayorista();
-
-      const modal = document.getElementById('modalMayorista');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-    };
-
-    window.cerrarModalMayorista = function() {
-      const modal = document.getElementById('modalMayorista');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    };
-
-    window.renderizarProductosMayorista = function() {
-      const grid = document.getElementById('gridProductosMayorista');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      const codigos = Object.keys(carritoMayorista).filter(cod => (carritoMayorista[cod] || 0) > 0);
-      if (codigos.length === 0) {
-        grid.innerHTML = `
-          <div class="text-center py-10 bg-orange-50/70 rounded-2xl border-2 border-dashed border-orange-300">
-            <p class="text-4xl mb-2">📦</p>
-            <p class="text-lg font-black text-purple-950">Tu carrito mayorista está vacío</p>
-            <p class="text-xs font-semibold text-gray-600 mt-1">Explora la tienda y pulsa "+ Agregar Mayor" en los juguetes que desees.</p>
-          </div>`;
-        return;
-      }
-
-      codigos.forEach(cod => {
-        const p = productos.find(x => x.codigo === cod) || {
-          codigo: cod,
-          nombre: `Juguete ${cod}`,
-          precio: 0,
-          precioMayor: 0,
-          foto: 'https://placehold.co/200x200/ea580c/ffffff?text=PlayUp'
-        };
-        const cant = carritoMayorista[cod];
-        const precioMayor = obtenerPrecioMayoristaProducto(p);
-        const subtotalItem = cant * precioMayor;
-
-        const div = document.createElement('div');
-        div.className = "flex items-center justify-between gap-3 bg-orange-50/70 p-3 rounded-2xl border border-orange-200";
-        div.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${p.foto}" alt="${p.nombre}" class="w-14 h-14 rounded-xl object-cover bg-white border border-orange-200 shrink-0">
-            <div class="min-w-0">
-              <span class="text-[10px] font-black text-purple-800 bg-yellow-300 px-2 py-0.5 rounded-md">${p.codigo}</span>
-              <h4 class="text-sm font-black text-sky-950 truncate">${p.nombre}</h4>
-              <p class="text-xs font-bold text-orange-600">Bs. ${precioMayor} c/u · Subtotal: Bs. ${subtotalItem}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="window.cambiarCantidadMayorista('${p.codigo}', -1)" class="w-7 h-7 rounded-lg bg-white border border-orange-300 text-sky-900 font-black hover:bg-red-100">-</button>
-            <span class="w-6 text-center font-black text-sm text-sky-950">${cant}</span>
-            <button type="button" onclick="window.cambiarCantidadMayorista('${p.codigo}', 1)" class="w-7 h-7 rounded-lg bg-white border border-orange-300 text-sky-900 font-black hover:bg-emerald-100">+</button>
-          </div>
-        `;
-        grid.appendChild(div);
-      });
-    };
-
-    window.cambiarCantidadMayorista = function(codigo, delta) {
-      if (!usuarioMayoristaActual && !isAdmin) {
-        window.abrirModalRegistroMayorista();
-        return;
-      }
-      const actual = carritoMayorista[codigo] || 0;
-      const nuevo = actual + delta;
-      if (nuevo <= 0) {
-        delete carritoMayorista[codigo];
-      } else {
-        carritoMayorista[codigo] = nuevo;
-      }
-      localStorage.setItem('playup_carrito_mayorista', JSON.stringify(carritoMayorista));
-      window.renderizarProductosMayorista();
-      window.validarReglasMayorista();
-      if (delta > 0) {
-        const p = productos.find(x => x.codigo === codigo);
-        if (p) {
-          const pMay = obtenerPrecioMayoristaProducto(p);
-          mostrarToast(`📦 +1 "${p.nombre}" (Bs. ${pMay} mayor)`);
-        }
-      }
-    };
-
-    window.validarReglasMayorista = function() {
-      const codigosElegidos = Object.keys(carritoMayorista).filter(c => (carritoMayorista[c] || 0) > 0);
-      let totalUnidades = 0;
-      let totalBs = 0;
-
-      codigosElegidos.forEach(cod => {
-        const p = productos.find(x => x.codigo === cod);
-        const cant = carritoMayorista[cod];
-        const precioMayor = p ? obtenerPrecioMayoristaProducto(p) : 0;
-        totalUnidades += cant;
-        totalBs += cant * precioMayor;
-      });
-
-      const badgeFloatMay = document.getElementById('badgeMayoristaFloat');
-      if (badgeFloatMay) badgeFloatMay.innerText = totalUnidades;
-
-      if (usuarioMayoristaActual || isAdmin) {
-        const bTop = document.getElementById('badgeCarritoTop');
-        const txtTop = document.getElementById('txtTopMiCarrito');
-        if (bTop) bTop.innerText = totalUnidades;
-        if (txtTop) txtTop.innerText = "Carrito Mayorista";
-      }
-
-      const badgeCont = document.getElementById('contUnidadesMayBadge');
-      const totalUnidEl = document.getElementById('totalUnidadesMay');
-      const totalPrecioEl = document.getElementById('totalPrecioMay');
-      if (badgeCont) badgeCont.innerText = totalUnidades;
-      if (totalUnidEl) totalUnidEl.innerText = totalUnidades;
-      if (totalPrecioEl) totalPrecioEl.innerText = `Bs. ${totalBs}`;
-
-      const elRegla = document.getElementById('reglaCantidadTotalMay');
-      const btnEnviar = document.getElementById('btnEnviarPedidoMayorista');
-
-      const pildoraMay = document.getElementById('pildoraMayoristaCompacta');
-      if ((usuarioMayoristaActual || isAdmin) && pildoraMay) {
-        if (totalUnidades > 0) {
-          pildoraMay.classList.remove('hidden');
-          document.getElementById('pildoraMayCant').innerText = totalUnidades;
-          document.getElementById('pildoraMayTotalBs').innerText = `Bs. ${totalBs}`;
-        } else {
-          pildoraMay.classList.add('hidden');
-        }
-      }
-
-      if (elRegla && btnEnviar) {
-        if (totalUnidades >= 6) {
-          elRegla.className = "bg-emerald-50 border border-emerald-300 rounded-2xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-bold text-emerald-700 flex items-center gap-2";
-          elRegla.innerHTML = `<i class="fas fa-check-circle"></i><span>¡Listo! Cumples el mínimo mayorista (${totalUnidades} juguetes).</span>`;
-
-          btnEnviar.disabled = false;
-          btnEnviar.className = "flex-1 bg-gradient-to-r from-emerald-500 to-green-600 hover:scale-102 text-white py-3.5 px-6 rounded-2xl text-base sm:text-lg font-black shadow-lg flex items-center justify-center gap-2 border-2 border-white transition cursor-pointer";
-          btnEnviar.innerHTML = `<i class="fab fa-whatsapp text-2xl"></i> Enviar pedido mayorista por WhatsApp`;
-        } else {
-          const faltan = 6 - totalUnidades;
-          elRegla.className = "bg-amber-50 border border-amber-300 rounded-2xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-bold text-red-600 flex items-center gap-2";
-          elRegla.innerHTML = `<i class="fas fa-info-circle"></i><span>Requisito mayorista: mínimo 6 juguetes (te faltan <b>${faltan}</b>, llevas <b>${totalUnidades}</b>/6).</span>`;
-
-          btnEnviar.disabled = true;
-          btnEnviar.className = "flex-1 bg-gray-300 text-gray-500 cursor-not-allowed py-3.5 px-6 rounded-2xl text-base sm:text-lg font-black shadow flex items-center justify-center gap-2 border-2 border-white transition";
-          btnEnviar.innerHTML = `<i class="fas fa-lock"></i> Faltan ${faltan} juguete(s) (mín. 6 u.)`;
-        }
-      }
-    };
-
-    window.actualizarInterfacesModo = function() {
-      const pildoraMay = document.getElementById('pildoraMayoristaCompacta');
-      const barraNormal = document.getElementById('barraSumatoriaNormal');
-      const btnFloatMay = document.getElementById('btnFlotanteMayorista');
-      const btnFloatNorm = document.getElementById('btnFlotanteCarritoNormal');
-      const btnTop = document.getElementById('btnTopMiCarrito');
-      const txtTop = document.getElementById('txtTopMiCarrito');
-
-      if (usuarioMayoristaActual || isAdmin) {
-        if (barraNormal) barraNormal.classList.add('hidden');
-        if (btnFloatNorm) btnFloatNorm.classList.add('hidden');
-        if (btnFloatMay) btnFloatMay.classList.remove('hidden');
-        if (btnTop) btnTop.className = "bg-gradient-to-r from-orange-500 to-amber-500 text-purple-950 border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-black shadow hover:scale-105 transition flex items-center gap-1.5 relative";
-        if (txtTop) txtTop.innerText = "Carrito Mayorista";
-        window.validarReglasMayorista();
-      } else {
-        if (pildoraMay) pildoraMay.classList.add('hidden');
-        if (btnFloatMay) btnFloatMay.classList.add('hidden');
-        if (btnFloatNorm) btnFloatNorm.classList.remove('hidden');
-        if (btnTop) btnTop.className = "bg-gradient-to-r from-purple-600 to-indigo-600 text-white border-2 border-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-black shadow hover:scale-105 transition flex items-center gap-1.5 relative";
-        if (txtTop) txtTop.innerText = "Mi Carrito";
-        actualizarContadorCarrito();
-      }
-    };
-
-    window.enviarPedidoMayoristaWhatsApp = function() {
-      const codigosElegidos = Object.keys(carritoMayorista).filter(c => (carritoMayorista[c] || 0) > 0);
-      let totalUnidades = 0;
-      let totalMonto = 0;
-      let detalleLineas = "";
-      let resumenProductos = [];
-
-      codigosElegidos.forEach((cod, idx) => {
-        const p = productos.find(x => x.codigo === cod) || { codigo: cod, nombre: `Juguete ${cod}`, precio: 0, precioMayor: 0 };
-        const cant = carritoMayorista[cod];
-        const precioMayor = obtenerPrecioMayoristaProducto(p);
-        const sub = cant * precioMayor;
-
-        totalUnidades += cant;
-        totalMonto += sub;
-        resumenProductos.push(`${cant}x ${p.nombre}`);
-        detalleLineas += `${idx + 1}. *${p.nombre}* (${cod})%0A   Cantidad: *${cant} u.* x Bs. ${precioMayor} = *Bs. ${sub}*%0A`;
-      });
-
-      if (totalUnidades < 6) {
-        alert("Debes escoger mínimo 6 juguetes para activar el precio por mayor.");
-        return;
-      }
-
-      const compradorInfo = usuarioMayoristaActual || {
-        nombre: 'Administrador PlayUp',
-        correo: 'admin@playup.bo',
-        telefono: MI_TELEFONO_WHATSAPP,
-        negocio: 'PlayUp Juguetería',
-        ciudad: 'Santa Cruz de la Sierra'
-      };
-
-      const fechaActual = new Date().toLocaleString('es-BO', {
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit'
-      });
-
-      const nuevoRegistroMayorista = {
-        id: 'ped_may_' + Date.now(),
-        nombre: compradorInfo.nombre,
-        correo: compradorInfo.correo,
-        telefono: compradorInfo.telefono,
-        negocio: compradorInfo.negocio,
-        ciudad: compradorInfo.ciudad,
-        totalUnidades: totalUnidades,
-        totalMonto: totalMonto,
-        modelosDiferentes: codigosElegidos.length,
-        detalle: resumenProductos.join(', '),
-        fecha: fechaActual,
-        timestamp: Date.now()
-      };
-
-      historialPedidosMayoristas.push(nuevoRegistroMayorista);
-      localStorage.setItem('playup_historial_mayoristas', JSON.stringify(historialPedidosMayoristas));
-
-      if (db) {
-        try {
-          addDoc(collection(db, 'pedidos_mayoristas_playup'), nuevoRegistroMayorista).catch(() => {});
-        } catch (err) {}
-      }
-
-      const mensajeWhatsApp = `📦 *NUEVO PEDIDO POR MAYOR - PLAYUP STORE* 🚀%0A%0A👤 *Cliente Registrado:* ${compradorInfo.nombre}%0A📧 *Correo:* ${compradorInfo.correo}%0A🏪 *Tienda/Negocio:* ${compradorInfo.negocio}%0A📱 *Celular:* ${compradorInfo.telefono}%0A📍 *Ciudad:* ${compradorInfo.ciudad}%0A📅 *Fecha de Compra:* ${fechaActual}%0A%0A🧸 *Detalle del Pedido (${totalUnidades} juguetes en total):*%0A${detalleLineas}%0A💰 *TOTAL POR MAYOR: Bs. ${totalMonto}*%0A%0AQuedo atento para coordinar el pago y envío. ¡Gracias! ✨`;
-
-      carritoMayorista = {};
-      localStorage.setItem('playup_carrito_mayorista', JSON.stringify(carritoMayorista));
-      window.validarReglasMayorista();
-      window.cerrarModalMayorista();
-      window.open(`https://wa.me/${MI_TELEFONO_WHATSAPP}?text=${mensajeWhatsApp}`, '_blank');
-    };
-
-    /* RANKING MAYORISTAS EN MODO ADMINISTRADOR */
-    window.abrirModalRankingMayoristas = function() {
-      renderizarTablaRankingMayoristas();
-      document.getElementById('modalRankingMayoristas').classList.remove('hidden');
-      document.getElementById('modalRankingMayoristas').classList.add('flex');
-    };
-
-    window.cerrarModalRankingMayoristas = function() {
-      document.getElementById('modalRankingMayoristas').classList.add('hidden');
-      document.getElementById('modalRankingMayoristas').classList.remove('flex');
-    };
-
-    function renderizarTablaRankingMayoristas() {
-      const tbody = document.getElementById('tbodyRankingMayoristas');
-      const txtResumen = document.getElementById('txtResumenMayoristas');
-      tbody.innerHTML = '';
-
-      const ordenados = [...historialPedidosMayoristas].sort((a, b) => b.totalUnidades - a.totalUnidades);
-      txtResumen.innerText = `Total pedidos mayoristas registrados: ${ordenados.length}`;
-
-      if (ordenados.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-gray-500 font-bold">Aún no se han registrado compras por mayor.</td></tr>`;
-        return;
-      }
-
-      ordenados.forEach((ped, index) => {
-        let medalla = `<span class="font-black text-gray-600">#${index + 1}</span>`;
-        if (index === 0) medalla = `<span class="text-xl" title="1er Lugar">🥇</span>`;
-        else if (index === 1) medalla = `<span class="text-xl" title="2do Lugar">🥈</span>`;
-        else if (index === 2) medalla = `<span class="text-xl" title="3er Lugar">🥉</span>`;
-
-        const tr = document.createElement('tr');
-        tr.className = index === 0 ? "bg-amber-50/80 hover:bg-amber-100/70" : "hover:bg-sky-50";
-        tr.innerHTML = `
-          <td class="p-3 text-center">${medalla}</td>
-          <td class="p-3">
-            <div class="font-black text-purple-950">${ped.nombre}</div>
-            <div class="text-[11px] text-orange-700 font-bold">📧 ${ped.correo || 'Sin correo'}</div>
-            <div class="text-[11px] text-gray-500">${ped.negocio} · ${ped.ciudad} (Tel: ${ped.telefono})</div>
-            <div class="text-[10px] text-sky-700 mt-0.5">${ped.detalle}</div>
-          </td>
-          <td class="p-3 text-center">
-            <span class="bg-purple-100 text-purple-900 font-black px-3 py-1 rounded-full text-xs border border-purple-300">
-              ${ped.totalUnidades} juguetes
-            </span>
-          </td>
-          <td class="p-3 text-right font-black text-pink-600">Bs. ${ped.totalMonto}</td>
-          <td class="p-3 text-xs text-gray-700 font-bold">${ped.fecha}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    /* ========================================================================= */
-    /* GESTIÓN DE JUGUETES, EDADES Y PRECIOS MAYORISTAS EN MODO ADMINISTRADOR    */
+    /* GESTIÓN DE JUGUETES, EDADES Y FOTOS EN MODO ADMINISTRADOR                 */
     /* ========================================================================= */
     function procesarImagenLiviana(file) {
       return new Promise((resolve) => {
@@ -1413,14 +795,13 @@
       if (codigoEditar) {
         const p = productos.find(x => x.codigo === codigoEditar);
         if (p) {
-          document.getElementById('modalAdminTitulo').innerText = '✏️ Editar Juguete y Precios';
+          document.getElementById('modalAdminTitulo').innerText = '✏️ Editar Juguete y Precio';
           document.getElementById('productoId').value = p.codigo;
           document.getElementById('productoCodigo').value = p.codigo;
           document.getElementById('productoNombre').value = p.nombre;
           document.getElementById('productoCategoria').value = p.categoria;
           document.getElementById('productoEdad').value = p.edad || '3-5';
           document.getElementById('productoPrecio').value = p.precio;
-          document.getElementById('productoPrecioMayor').value = obtenerPrecioMayoristaProducto(p);
           document.getElementById('productoDescripcion').value = p.descripcion;
         }
       } else {
@@ -1445,7 +826,6 @@
       const categoria = document.getElementById('productoCategoria').value;
       const edad = document.getElementById('productoEdad').value;
       const precio = document.getElementById('productoPrecio').value;
-      const precioMayor = document.getElementById('productoPrecioMayor').value;
       const descripcion = document.getElementById('productoDescripcion').value.trim();
       const archivoFoto = document.getElementById('productoImagen1').files[0];
 
@@ -1462,7 +842,6 @@
             categoria,
             edad,
             precio,
-            precioMayor,
             descripcion,
             foto: fotoBase64 || productos[idx].foto
           };
@@ -1476,7 +855,6 @@
           categoria,
           edad,
           precio,
-          precioMayor,
           descripcion,
           foto: fotoBase64 || 'https://placehold.co/600x400/0284c7/ffffff?text=' + encodeURIComponent(nombre)
         };
@@ -1492,10 +870,8 @@
       }
 
       window.renderProductos();
-      window.renderizarProductosMayorista();
-      window.validarReglasMayorista();
       window.cerrarModalAdmin();
-      alert("¡Juguete y precios guardados correctamente! 🎉");
+      alert("¡Juguete guardado correctamente! 🎉");
     };
 
     window.eliminarProducto = async function(codigo) {
@@ -1511,7 +887,7 @@
     };
 
     /* ========================================================================= */
-    /* CARRITO NORMAL DE COMPRAS Y SUMATORIA AUTOMÁTICA EN VIVO                  */
+    /* CARRITO DE COMPRAS Y SUMATORIA AUTOMÁTICA EN VIVO                         */
     /* ========================================================================= */
     function actualizarContadorCarrito() {
       const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
@@ -1527,7 +903,7 @@
       const sumBsEl = document.getElementById('sumatoriaNormalBs');
 
       if (barraSumatoria && sumCantEl && sumBsEl) {
-        if (totalItems > 0 && !usuarioMayoristaActual && !isAdmin) {
+        if (totalItems > 0) {
           sumCantEl.innerText = totalItems;
           sumBsEl.innerText = `Bs. ${totalBs}`;
           barraSumatoria.classList.remove('hidden');
@@ -1554,11 +930,6 @@
     }
 
     window.agregarAlCarrito = function(codigo) {
-      if (usuarioMayoristaActual || isAdmin) {
-        window.cambiarCantidadMayorista(codigo, 1);
-        return;
-      }
-
       const prod = productos.find(p => p.codigo === codigo);
       if(!prod) return;
       const existente = carrito.find(item => item.codigo === codigo);
@@ -1680,7 +1051,7 @@
       });
 
       const mensajeCompleto = `🤖 *¡Hola PlayUp Store!* ✨%0AQuiero hacer el siguiente pedido desde su catálogo web (${totalUnidades} juguetes):%0A%0A${lineas}%0A💰 *TOTAL SUMADO: Bs. ${totalGeneral}*%0A%0A¿Me confirman disponibilidad para coordinar la entrega? 🚚🛍️`;
-      window.open(`https://wa.me/${MI_TELEFONO_WHATSAPP}?text=${mensajeCompleto}`, '_blank');
+      window.open(`https://wa.me/${configRedes.numWhatsapp}?text=${mensajeCompleto}`, '_blank');
     };
 
     /* ========================================================================= */
@@ -1719,19 +1090,9 @@
         const card = document.createElement('div');
         card.className = "bg-white/95 rounded-3xl overflow-hidden shadow-xl border-2 border-white flex flex-col hover:-translate-y-1 transition duration-300";
         
-        const precioMayor = obtenerPrecioMayoristaProducto(p);
         const labelEdad = etiquetasEdad[p.edad || '3-5'] || '3 a 5 años';
         const textoWa = `🤖 ¡Hola PlayUp Store! Me encantó este juguete:%0A%0A🎁 Producto: ${p.nombre}%0A🏷️ Código: ${p.codigo}%0A💰 Precio: Bs. ${p.precio}%0A%0A¿Lo tienen disponible para entrega? ✨🛍️`;
-        const linkWa = `https://wa.me/${MI_TELEFONO_WHATSAPP}?text=${textoWa}`;
-
-        let bloquePrecioHtml = `<div class="text-2xl font-black text-pink-600 my-1.5">Bs. ${p.precio}</div>`;
-        if (usuarioMayoristaActual || isAdmin) {
-          bloquePrecioHtml = `
-            <div class="my-1.5 flex items-baseline gap-2 flex-wrap">
-              <span class="text-lg font-bold text-gray-400 line-through">Bs. ${p.precio}</span>
-              <span class="text-2xl font-black text-orange-600">Bs. ${precioMayor} <span class="text-xs font-bold bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full">Mayor</span></span>
-            </div>`;
-        }
+        const linkWa = `https://wa.me/${configRedes.numWhatsapp}?text=${textoWa}`;
 
         let adminControlesHtml = '';
         if (isAdmin) {
@@ -1765,11 +1126,11 @@
             <h3 class="text-xl font-black text-sky-950 leading-tight cursor-pointer hover:text-pink-600 transition" onclick="window.abrirModalVista('${p.codigo}')">
               ${p.nombre}
             </h3>
-            ${bloquePrecioHtml}
+            <div class="text-2xl font-black text-pink-600 my-1.5">Bs. ${p.precio}</div>
             <p class="text-gray-600 text-xs leading-relaxed line-clamp-2">${p.descripcion}</p>
             <div class="mt-auto pt-4 flex gap-2">
-              <button type="button" onclick="window.agregarAlCarrito('${p.codigo}')" class="flex-1 bg-gradient-to-r ${(usuarioMayoristaActual || isAdmin) ? 'from-orange-500 to-amber-500 text-purple-950' : 'from-purple-600 to-indigo-600 text-white'} py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow hover:scale-102 transition">
-                <i class="fas fa-cart-plus text-base"></i> ${(usuarioMayoristaActual || isAdmin) ? '+ Agregar Mayor' : '+ Agregar'}
+              <button type="button" onclick="window.agregarAlCarrito('${p.codigo}')" class="flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow hover:scale-102 transition">
+                <i class="fas fa-cart-plus text-base"></i> + Agregar
               </button>
               <a href="${linkWa}" target="_blank" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white py-2.5 px-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1 shadow hover:scale-102 transition" title="Pedir solo este por WhatsApp">
                 <i class="fab fa-whatsapp text-lg"></i> Directo
@@ -1834,7 +1195,6 @@
       
       const modalContenedor = document.getElementById('modalVistaContent');
       const badge = document.getElementById('detalleCategoriaBadge');
-      const precioMayor = obtenerPrecioMayoristaProducto(p);
       
       if (p.categoria === 'ninos') {
         modalContenedor.className = "bg-gradient-to-br from-sky-100 via-blue-50 to-cyan-100 border-4 border-sky-400 rounded-[35px] p-5 sm:p-7 w-full max-w-xl shadow-2xl relative max-h-[85vh] overflow-y-auto transition-all duration-300";
@@ -1861,7 +1221,6 @@
       document.getElementById('detalleNombre').innerText = p.nombre;
       document.getElementById('detalleDescripcion').innerText = p.descripcion;
       document.getElementById('detallePrecio').innerText = `Bs. ${p.precio}`;
-      document.getElementById('detallePrecioMayorTag').innerText = `Precio por Mayor: Bs. ${precioMayor}`;
       document.getElementById('detalleCodigoBadge').innerText = `Cód: ${p.codigo}`;
       document.getElementById('imagenPrincipal').src = p.foto;
 
@@ -1871,7 +1230,7 @@
       };
 
       const textoWa = `🤖 ¡Hola PlayUp Store! Me encantó este juguete:%0A%0A🎁 Producto: ${p.nombre}%0A🏷️ Código: ${p.codigo}%0A💰 Precio: Bs. ${p.precio}%0A%0A¿Lo tienen disponible? ✨🛍️`;
-      document.getElementById('detalleBtnWhatsApp').href = `https://wa.me/${MI_TELEFONO_WHATSAPP}?text=${textoWa}`;
+      document.getElementById('detalleBtnWhatsApp').href = `https://wa.me/${configRedes.numWhatsapp}?text=${textoWa}`;
 
       document.getElementById('modalVista').classList.remove('hidden');
       document.getElementById('modalVista').classList.add('flex');
@@ -1888,7 +1247,7 @@
       }
     };
 
-    // MODAL AYUDA
+    // MODAL GUÍA PARA COMPRAS
     window.abrirModalAyuda = function() {
       document.getElementById('modalAyuda').classList.remove('hidden');
       document.getElementById('modalAyuda').classList.add('flex');
@@ -1912,34 +1271,14 @@
         isAdmin = true;
         document.getElementById('adminPanel').classList.remove('hidden');
         document.getElementById('btnAdminLogin').classList.add('hidden');
-        window.actualizarInterfacesModo();
         window.renderProductos();
-        alert("Modo administrador activado. Ahora puedes añadir juguetes, editar precios y ver el carrito mayorista.");
+        alert("Modo administrador activado. Ahora puedes añadir juguetes, editar precios y cambiar tus enlaces de redes sociales.");
       } else if(p !== null) {
         alert("Contraseña incorrecta.");
       }
     };
 
-    window.abrirModalAdminRegistro = function() {
-      document.getElementById('adminUrlScript').value = configRegistro.scriptUrl;
-      document.getElementById('modalAdminRegistro').classList.remove('hidden');
-      document.getElementById('modalAdminRegistro').classList.add('flex');
-    };
-
-    window.cerrarModalAdminRegistro = function() {
-      document.getElementById('modalAdminRegistro').classList.add('hidden');
-      document.getElementById('modalAdminRegistro').classList.remove('flex');
-    };
-
-    window.guardarConfigFormulario = function(e) {
-      e.preventDefault();
-      configRegistro.scriptUrl = document.getElementById('adminUrlScript').value.trim();
-      localStorage.setItem('playup_script_url', configRegistro.scriptUrl);
-      alert("URL de Google Sheets guardada.");
-      window.cerrarModalAdminRegistro();
-    };
-
-    // Sincronizar catálogo, historial y cuentas mayoristas desde Firebase en tiempo real
+    // Sincronizar catálogo y redes desde Firebase en tiempo real
     if (db) {
       try {
         signInAnonymously(auth).then(() => {
@@ -1952,24 +1291,14 @@
               productos = [...listaNube, ...faltantes];
               localStorage.setItem('playup_productos_v2', JSON.stringify(productos));
               window.renderProductos();
-              window.renderizarProductosMayorista();
-              window.validarReglasMayorista();
             }
           });
-          onSnapshot(collection(db, 'pedidos_mayoristas_playup'), (snapshot) => {
-            const listaNube = [];
-            snapshot.forEach(d => listaNube.push(d.data()));
-            if (listaNube.length > 0) {
-              historialPedidosMayoristas = listaNube;
-              localStorage.setItem('playup_historial_mayoristas', JSON.stringify(historialPedidosMayoristas));
-            }
-          });
-          onSnapshot(collection(db, 'cuentas_mayoristas_playup'), (snapshot) => {
-            const cuentasNube = [];
-            snapshot.forEach(d => cuentasNube.push(d.data()));
-            if (cuentasNube.length > 0) {
-              baseCuentasMayoristas = cuentasNube;
-              localStorage.setItem('playup_cuentas_mayoristas', JSON.stringify(baseCuentasMayoristas));
+          onSnapshot(doc(db, 'configuracion_redes_playup', 'principal'), (docSnap) => {
+            if (docSnap.exists()) {
+              configRedes = { ...configRedes, ...docSnap.data() };
+              localStorage.setItem('playup_redes_config', JSON.stringify(configRedes));
+              aplicarRedes();
+              window.renderProductos();
             }
           });
         }).catch(() => {});
@@ -1986,9 +1315,8 @@
       if (el && savedCatFotos[c]) el.src = savedCatFotos[c];
     });
 
-    const savedUrl = localStorage.getItem('playup_script_url');
-    if(savedUrl) configRegistro.scriptUrl = savedUrl;
-    window.actualizarInterfacesModo();
+    aplicarRedes();
+    actualizarContadorCarrito();
     window.renderProductos();
   </script>
 </body>
